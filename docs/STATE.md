@@ -4,11 +4,12 @@
 
 ## 当前基线（2026-12-18 本轮结束）
 
-- 版本：`package.json` = `1.7.6`（`metadata.json` `ColorMyWorld v1.7.6`，README `**Version**: 1.7.6`，`app/lib/version.ts` 回退值 `1.7.6`）
-- Git：`main` 含 v1.7.5 提交 `3dd3668`，本轮 v1.7.6 改动待提交
+- 版本：`package.json` = `1.7.7`（`metadata.json` `ColorMyWorld v1.7.7`，README `**Version**: 1.7.7`，`app/lib/version.ts` 回退值 `1.7.7`）
+- Git：`main` 含 v1.7.6 提交 `f6f928a`，本轮 v1.7.7 改动待提交
 - 环境：Node `v24.24.0`、npm `11.21.3`；`node_modules` 已安装（758 packages），`npm install` 可复现
 - 验收命令：`npm run lint` / `npm test` / `npm run build`（仍无 `typecheck` 脚本）
-- 验收基线（v1.7.6 实跑）：lint 0 error（1 条既有 warning `GeneratorForm.tsx:49`）；test 3 文件 8/8 通过；build 成功（4/4 静态页）
+- 验收基线（v1.7.7 实跑）：lint 0 error（1 条既有 warning `GeneratorForm.tsx:49`）；test 4 文件 12/12 通过；build 成功（7/7 静态页，含 `/robots.txt`、`/sitemap.xml`、`/llms.txt`）
+- 站点域名：`NEXT_PUBLIC_SITE_URL` 优先，缺失回退 `https://colormyworld.example.com`（用户已确认占位方案，部署时设置环境变量即可）
 - 测试陷阱：`npm install` 提示 4 个包 postinstall 未自动执行（含 `esbuild`），但 vitest 实测可正常运行
 
 ## 已知坑与限制
@@ -23,6 +24,8 @@
 5. **GitHub 推送需代理**：直连 github.com:443 超时；用
    `git -c http.proxy=http://192.168.10.100:20172 -c https.proxy=http://192.168.10.100:20172` 临时传入。
 6. **依赖体积**：`.next/`、`node_modules/` 均被 `.gitignore` 忽略；临时脚本放 `.tmp/` 用完即删。
+7. **`next/og` 在本机 Windows 构建失败**：`app/opengraph-image.tsx` 预渲染报 `TypeError: Invalid URL`（`@vercel/og` 的 `fileURLToPath`），已改用静态 `public/og-image.png` 并通过 metadata 引用；后续不要恢复 `next/og` 动态路由。
+8. **`.gitignore` 含 `*.txt`**：任何 `.txt` 静态文件（如 `public/*.txt`）都会被忽略，`/llms.txt` 因此使用路由 `app/llms.txt/route.ts` 生成而非静态文件。
 
 ## 本轮记录
 
@@ -32,7 +35,8 @@
   4/5→magic）；`npm install`、lint、test（8/8）、build 均通过；`package-lock.json` 根版本补同步至 1.7.4。
 - 2026-12-18（v1.7.5）：按通用模板重写 `PROMPT.md` 并适配本项目（任务归档、版本规则、验收命令、代理推送）。
 - 2026-12-18（v1.7.6）：完成 T-02：拆分 `GeneratorForm.tsx`（201 行 → 164 行），新增 `GeneratorFormActions.tsx`（104 行，含 `GeneratorFormFeedback` 与默认 `GeneratorFormActions`），保持原 DOM 嵌套、props 与导出不变；lint / test（8/8）/ build 全通过；T-02 已迁入 `docs/tasks-done.md`。
+- 2026-12-18（v1.7.7）：完成 T-03：用户确认「占位域名 + `NEXT_PUBLIC_SITE_URL` 覆盖」；`layout.tsx` 改服务端并导出 metadata，新增 `ClientProviders.tsx`、`lib/site.ts`、`robots.ts`、`sitemap.ts`、`llms.txt/route.ts`、`public/og-image.png`、`tests/seo.test.ts`；`next/og` Windows 报错已改静态 OG 图；lint / test（12/12）/ build（7/7 静态页）全通过；T-03 已迁入 `docs/tasks-done.md`。
 
 ## 下一步
 
-- T-03：完善 SEO 与 GEO（`app/layout.tsx` 为 `'use client'` 无法导出 `metadata`，缺 `robots.txt` / `sitemap.xml` / `llms.txt` / OG 图；动手前需先向用户确认部署域名 `NEXT_PUBLIC_SITE_URL`）。
+- T-04：补全 `package.json` 的 `typecheck` 脚本（`tsc --noEmit`）并接入验收。

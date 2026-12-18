@@ -5,7 +5,7 @@
 ### SEO 与 GEO（T-03）
 - `app/layout.tsx` 改为服务端组件并导出 `metadata`（`metadataBase`、title 模板、description、keywords、canonical、Open Graph、Twitter Card、robots 与 viewport）；客户端 Provider 抽至 `app/components/ClientProviders.tsx`，`TranslationProvider` 在语言切换时同步 `<html lang>`（`zh-CN → zh`、`zh-TW → zh-Hant`）。
 - 新增 `app/lib/site.ts`：`SITE_URL` 读取 `NEXT_PUBLIC_SITE_URL`，缺失时回退 `https://colormyworld.example.com`（`.env.example` 与 README 已注明）。
-- 新增 `app/robots.ts`（`/robots.txt`）、`app/sitemap.ts`（`/sitemap.xml`）、`app/llms.txt/route.ts`（`/llms.txt`）与 `app/opengraph-image.tsx`（1200×630 OG 图）。
+- 新增 `app/robots.ts`（`/robots.txt`）、`app/sitemap.ts`（`/sitemap.xml`）、`app/llms.txt/route.ts`（`/llms.txt`）与静态 OG 图 `public/og-image.png`（1200×630，因 `next/og` 在本机 Windows 预渲染报 `Invalid URL` 改用静态图）。
 - 新增 `tests/seo.test.ts` 覆盖站点地址、robots、sitemap 与 llms.txt。
 
 ### 版本统一
