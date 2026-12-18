@@ -56,6 +56,7 @@
 3.  **Configuration**
     *   This project requires an API key for at least one supported AI engine (Gemini by default)
     *   Set environment variable `NEXT_PUBLIC_GEMINI_API_KEY` for automatic configuration
+    *   Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://your-domain.com`) for canonical, sitemap, robots and OG URLs; defaults to `https://colormyworld.example.com` when omitted
     *   Optional additional engine keys:
         *   `NEXT_PUBLIC_OPENAI_API_KEY`
         *   `NEXT_PUBLIC_DEEPSEEK_API_KEY`
@@ -189,6 +190,7 @@ This project is licensed under the [GNU General Public License v3.0](LICENSE).
 3.  **配置**
     *   本项目需要至少一种受支持 AI 引擎的 API 密钥（默认 Gemini）
     *   设置环境变量 `NEXT_PUBLIC_GEMINI_API_KEY` 进行自动配置
+    *   设置 `NEXT_PUBLIC_SITE_URL`（如 `https://your-domain.com`）用于 canonical、sitemap、robots 与 OG 链接；未设置时回退 `https://colormyworld.example.com`
     *   可选的额外引擎密钥：
         *   `NEXT_PUBLIC_OPENAI_API_KEY`
         *   `NEXT_PUBLIC_DEEPSEEK_API_KEY`
@@ -281,4 +283,4 @@ This project is licensed under the [GNU General Public License v3.0](LICENSE).
 
 ---
 
-**Version**: 1.7.6
+**Version**: 1.7.7

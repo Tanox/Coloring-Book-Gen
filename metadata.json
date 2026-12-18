@@ -1,5 +1,5 @@
 {
-  "name": "ColorMyWorld v1.7.6",
+  "name": "ColorMyWorld v1.7.7",
   "description": "A creative tool to generate personalized children's coloring books using AI, powered by Next.js.",
   "techStack": "Next.js 14 (App Router), Tailwind CSS v4, TypeScript, Google GenAI SDK",
   "architecture": {

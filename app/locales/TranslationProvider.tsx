@@ -1,4 +1,4 @@
-﻿// File: /app/locales/TranslationProvider.tsx v1.7.0
+﻿// File: /app/locales/TranslationProvider.tsx v1.7.7
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
@@ -13,6 +13,12 @@ interface TranslationContextType {
 }
 
 const TranslationContext = createContext<TranslationContextType | undefined>(undefined);
+
+// html lang 规范：简体中文 zh、繁体中文 zh-Hant，其余沿用语言代码
+const HTML_LANG_MAP: Record<string, string> = {
+  'zh-CN': 'zh',
+  'zh-TW': 'zh-Hant',
+};
 
 const getInitialLanguage = (): Language => {
   if (typeof window !== 'undefined') {
@@ -50,6 +56,12 @@ export const TranslationProvider: React.FC<{ children: ReactNode }> = ({ childre
     } else {
       setTranslations(allTranslations['en']);
     }
+  }, [currentLanguage, isMounted]);
+
+  // 语言切换后同步根节点 html lang，利于搜索与无障碍
+  useEffect(() => {
+    if (!isMounted) return;
+    document.documentElement.lang = HTML_LANG_MAP[currentLanguage] ?? currentLanguage;
   }, [currentLanguage, isMounted]);
 
   const t = (key: string): string => {

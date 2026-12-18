@@ -1,13 +1,10 @@
-﻿// File: /app/layout.tsx v1.7.0
-'use client';
-
+﻿// File: /app/layout.tsx v1.7.7
 import './globals.css';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Fredoka } from 'next/font/google';
-import { TranslationProvider, useTranslation } from './locales/TranslationProvider';
-import { ConfigProvider } from './contexts/ConfigContext';
-import { Language } from './types';
-import { cn } from "@/app/lib/utils";
+import ClientProviders from './components/ClientProviders';
+import { cn } from '@/app/lib/utils';
+import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION } from './lib/site';
 
 const fredoka = Fredoka({
   subsets: ['latin'],
@@ -15,27 +12,52 @@ const fredoka = Fredoka({
   variable: '--font-sans',
 });
 
-function AppContent({ children }: { children: React.ReactNode }) {
-  const { t, currentLanguage } = useTranslation();
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: [
+    'coloring book',
+    'AI coloring book generator',
+    'printable coloring pages',
+    'kids activities',
+    'ColorMyWorld',
+  ],
+  authors: [{ name: 'Sut', url: 'https://github.com/sutchan' }],
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
 
-  return (
-    <html lang={currentLanguage} className={cn(fredoka.variable, "font-sans")}>
-      <head>
-        <title>{t('app_title')}</title>
-      </head>
-      <body className="font-sans antialiased bg-background text-foreground">
-        {children}
-      </body>
-    </html>
-  );
-}
+export const viewport: Viewport = {
+  themeColor: '#ffffff',
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <TranslationProvider>
-      <ConfigProvider>
-        <AppContent>{children}</AppContent>
-      </ConfigProvider>
-    </TranslationProvider>
+    <html lang="en" className={cn(fredoka.variable, 'font-sans')} suppressHydrationWarning>
+      <body className="font-sans antialiased bg-background text-foreground">
+        <ClientProviders>{children}</ClientProviders>
+      </body>
+    </html>
   );
 }
