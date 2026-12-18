@@ -1,5 +1,15 @@
 # 更新日志 (Changelog)
 
+## v1.7.3
+
+### 测试基线与工程治理
+- 解除 `.gitignore` 对 `tests/` 的忽略（此前测试目录从未入库，`vitest.config.ts` 引用的 `tests/setup.ts` 与 `tests/**/*.test.ts` 缺失）。
+- 新增最小测试基线：`tests/setup.ts`（localStorage 缺失时的内存 mock）、`tests/version.test.ts`（版本回退值与 package.json 一致）、`tests/generatorFormHelpers.test.ts`（阶段/艺术风格/必填校验）、`tests/i18n.test.ts`（21 语言覆盖与基础键）。
+- 新增接力执行体系文档：`PROMPT.md`、`docs/tasks.md`、`docs/tasks-done.md`、`docs/STATE.md`。
+
+### 版本统一
+- package.json、metadata.json、README 与 app/lib/version.ts 回退值升级至 v1.7.3。
+
 ## v1.7.2
 
 ### 页脚版本与构建标识
