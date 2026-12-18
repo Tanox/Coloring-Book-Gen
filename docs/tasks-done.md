@@ -16,3 +16,16 @@
 | 完成时间 | 2026-12-18（v1.7.4） |
 
 验收记录：`npm run lint` 通过（0 error，1 条既有 warning）；`npm test` 3 文件 8 用例全部通过；`npm run build` 成功。
+
+## T-02 拆分 GeneratorForm.tsx
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | T-02 |
+| 状态 | 已完成 |
+| 优先级 | P1 |
+| 任务 | 拆分 `app/components/GeneratorForm.tsx`（202 行，超出 200 行上限）至 ≤200 行，保持 props 与导出不变 |
+| 验收标准 | 文件行数 ≤200；`npm run lint` 与 `npm run build` 通过 |
+| 完成时间 | 2026-12-18（v1.7.6） |
+
+验收记录：提取 `GeneratorFormActions.tsx`（`GeneratorFormFeedback` + 默认导出 `GeneratorFormActions`）；`GeneratorForm.tsx` 164 行、`GeneratorFormActions.tsx` 104 行；`npm run lint` 0 error（1 条既有 warning `GeneratorForm.tsx:49`，原 `:51` 仅行号随拆分前移）；`npm test` 8/8 通过；`npm run build` 成功。
