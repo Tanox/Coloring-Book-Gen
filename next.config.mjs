@@ -31,12 +31,12 @@ const nextConfig = {
             value: [
               "default-src 'self'",
               // Next.js injects a small inline bootstrap script in production.
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net",
+              "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com 'unsafe-eval' https://cdn.jsdelivr.net",
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com",
               // AI providers (client-side calls) + base64/blob images.
-              "img-src 'self' data: blob: https://generativelanguage.googleapis.com https://api.openai.com https://api.deepseek.com https://api.anthropic.com https://dashscope.aliyuncs.com https://ark.cn-beijing.volcengine.com",
-              "connect-src 'self' https://generativelanguage.googleapis.com https://api.openai.com https://api.deepseek.com https://api.anthropic.com https://dashscope.aliyuncs.com https://ark.cn-beijing.volcengine.com",
+              "img-src 'self' data: blob: https://*.google-analytics.com https://generativelanguage.googleapis.com https://api.openai.com https://api.deepseek.com https://api.anthropic.com https://dashscope.aliyuncs.com https://ark.cn-beijing.volcengine.com",
+              "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://generativelanguage.googleapis.com https://api.openai.com https://api.deepseek.com https://api.anthropic.com https://dashscope.aliyuncs.com https://ark.cn-beijing.volcengine.com",
             ].join('; '),
           },
           { key: 'X-Frame-Options', value: 'DENY' },

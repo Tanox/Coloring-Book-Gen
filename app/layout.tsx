@@ -1,10 +1,11 @@
-﻿// File: /app/layout.tsx v1.7.7
+// File: /app/layout.tsx v1.7.7
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import { Fredoka } from 'next/font/google';
 import ClientProviders from './components/ClientProviders';
 import { cn } from '@/app/lib/utils';
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION } from './lib/site';
+import GoogleAnalytics from '@/components/google-analytics';
 
 const fredoka = Fredoka({
   subsets: ['latin'],
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={cn(fredoka.variable, 'font-sans')} suppressHydrationWarning>
       <body className="font-sans antialiased bg-background text-foreground">
+        <GoogleAnalytics />
         <ClientProviders>{children}</ClientProviders>
       </body>
     </html>
