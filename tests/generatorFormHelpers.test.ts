@@ -1,4 +1,4 @@
-// File: /tests/generatorFormHelpers.test.ts v1.7.3
+// File: /tests/generatorFormHelpers.test.ts v1.7.4
 import { describe, expect, it } from 'vitest';
 import { ArtStyle } from '../app/types';
 import {
@@ -18,7 +18,8 @@ describe('generatorFormHelpers', () => {
   });
 
   it('getStageKey 按进度比例切换阶段', () => {
-    expect(getStageKey(1, 5)).toBe('gen_stage_sketch');
+    expect(getStageKey(1, 5)).toBe('gen_stage_idea');
+    expect(getStageKey(2, 5)).toBe('gen_stage_sketch');
     expect(getStageKey(3, 5)).toBe('gen_stage_sketch');
     expect(getStageKey(4, 5)).toBe('gen_stage_magic');
   });

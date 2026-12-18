@@ -1,5 +1,14 @@
 # 更新日志 (Changelog)
 
+## v1.7.4
+
+### 测试基线修正与文档收尾
+- 修正 `tests/generatorFormHelpers.test.ts` 中 `getStageKey` 阶段断言：补充 `1/5` 返回 `gen_stage_idea`、`2/5` 返回 `gen_stage_sketch` 的边界用例，与实现契约一致（`npm test` 8/8 通过）。
+- 完成 T-01 并迁入 `docs/tasks-done.md`，同步 `docs/tasks.md` 统计与 `docs/STATE.md` 跨轮状态；`package-lock.json` 根版本字段补同步至 v1.7.4。
+
+### 版本统一
+- package.json、package-lock.json、metadata.json、README、app/lib/version.ts 与被改动测试文件头注释升级至 v1.7.4。
+
 ## v1.7.3
 
 ### 测试基线与工程治理
