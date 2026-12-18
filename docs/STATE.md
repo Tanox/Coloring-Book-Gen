@@ -4,7 +4,7 @@
 
 ## 当前基线（2026-12-18 本轮结束）
 
-- 版本：`package.json` = `1.7.4`（`metadata.json` `ColorMyWorld v1.7.4`，README `**Version**: 1.7.4`，`app/lib/version.ts` 回退值 `1.7.4`）
+- 版本：`package.json` = `1.7.5`（`metadata.json` `ColorMyWorld v1.7.5`，README `**Version**: 1.7.5`，`app/lib/version.ts` 回退值 `1.7.5`）
 - Git：`main` 已含 `f36359a`（v1.7.3 测试基线与接力文档），本轮 v1.7.4 收尾提交待生成
 - 环境：Node `v24.24.0`、npm `11.21.3`；`node_modules` 已安装（758 packages），`npm install` 可复现
 - 验收命令：`npm run lint` / `npm test` / `npm run build`（仍无 `typecheck` 脚本）
@@ -30,6 +30,7 @@
   完成 T-01（v1.7.3 → v1.7.4）：解除 `.gitignore` 的 `tests/` 忽略，新增 `tests/setup.ts`、`version.test.ts`、
   `generatorFormHelpers.test.ts`、`i18n.test.ts`；修正 `getStageKey` 阶段断言边界（1/5→idea、2/5/3/5→sketch、
   4/5→magic）；`npm install`、lint、test（8/8）、build 均通过；`package-lock.json` 根版本补同步至 1.7.4。
+- 2026-12-18（v1.7.5）：按通用模板重写 `PROMPT.md` 并适配本项目（任务归档、版本规则、验收命令、代理推送）。
 
 ## 下一步
 

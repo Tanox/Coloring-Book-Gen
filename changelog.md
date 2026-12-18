@@ -1,5 +1,13 @@
 # 更新日志 (Changelog)
 
+## v1.7.5
+
+### 接力指令文档优化
+- 按通用版模板重写 `PROMPT.md`：保留铁律、每轮开始 / 执行中 / 结束前 / 停止条件结构，补入本项目适配内容（`docs/tasks-done.md` 归档、`docs/STATE.md` 核对、版本同步清单、200 行源码限制、页脚版本规范、实际验收命令与代理推送说明）。
+
+### 版本统一
+- package.json、package-lock.json、metadata.json、README、app/lib/version.ts 与被改动文件头注释升级至 v1.7.5。
+
 ## v1.7.4
 
 ### 测试基线修正与文档收尾
