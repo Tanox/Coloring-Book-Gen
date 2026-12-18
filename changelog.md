@@ -1,5 +1,14 @@
 # 更新日志 (Changelog)
 
+## v1.7.6
+
+### 组件拆分（T-02）
+- 将 `app/components/GeneratorForm.tsx` 中的状态提示、提交按钮、无图提示与进度条提取为 `app/components/GeneratorFormActions.tsx`（含 `GeneratorFormFeedback` 与默认导出 `GeneratorFormActions`），保持原有 DOM 嵌套与布局类不变。
+- `GeneratorForm.tsx` 由 201 行降至 164 行，`GeneratorFormProps` 与默认导出保持不变。
+
+### 版本统一
+- package.json、package-lock.json、metadata.json、README、app/lib/version.ts 与被改动文件头注释升级至 v1.7.6。
+
 ## v1.7.5
 
 ### 接力指令文档优化

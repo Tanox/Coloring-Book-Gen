@@ -1,18 +1,16 @@
-﻿// File: /app/components/GeneratorForm.tsx v1.7.0
+﻿// File: /app/components/GeneratorForm.tsx v1.7.6
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Wand2, User, Type, Layout, Palette as PaletteIcon, AlertCircle, CheckCircle, Loader2 } from 'lucide-react';
+import { User, Type, Layout, Palette as PaletteIcon } from 'lucide-react';
 import { useTranslation } from '../locales/TranslationProvider';
 import { useConfig } from '../contexts/ConfigContext';
 import { getStageKey, buildArtStyleOptions, validateGeneratorForm } from './generatorFormHelpers';
 import { FormInputField, FormSelectField } from './FormFields';
 import { validateApiKey, getEngineCapabilities } from '../services/ai/config';
 import { AiEngine, ImageResolution, ImageAspectRatio, ArtStyle, Language } from '../types';
-import { Button } from '@/app/components/ui/button';
 import { Checkbox } from '@/app/components/ui/checkbox';
-import { Alert, AlertDescription } from '@/app/components/ui/alert';
-import { Progress } from '@/app/components/ui/progress';
+import GeneratorFormActions, { GeneratorFormFeedback } from './GeneratorFormActions';
 import { getRandomTheme, INSPIRE_EVENT } from '../lib/inspire';
 
 interface GeneratorFormProps {
@@ -143,57 +141,22 @@ const GeneratorForm: React.FC<GeneratorFormProps> = ({ onGenerate, isLoading, la
           </label>
         </div>
 
-        {!apiKeyValid.valid && (
-          <Alert variant="destructive" className="flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-destructive flex-shrink-0 mt-0.5" />
-            <AlertDescription className="text-destructive">{apiKeyValid.message}</AlertDescription>
-          </Alert>
-        )}
-
-        {apiKeyValid.valid && (
-          <div className="flex items-center gap-3 p-3 bg-muted/50 border border-border rounded-lg">
-            <CheckCircle className="w-4 h-4 text-primary" />
-            <span className="text-sm text-muted-foreground font-medium">{t('api_key_configured')}</span>
-          </div>
-        )}
-
-        {validateGeneratorForm(theme, name, t) && (
-          <Alert variant="destructive" className="flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-destructive flex-shrink-0 mt-0.5" />
-            <AlertDescription className="text-destructive">{validateGeneratorForm(theme, name, t)}</AlertDescription>
-          </Alert>
-        )}
+        <GeneratorFormFeedback
+          t={t}
+          apiKeyValid={apiKeyValid}
+          formError={validateGeneratorForm(theme, name, t)}
+        />
       </div>
 
-      <Button
-        type="submit"
-        disabled={isLoading || !apiKeyValid.valid || !capabilities.canGenerateImages}
-        className="w-full h-12 text-sm font-medium bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm transition-colors"
-        size="lg"
-      >
-        {isLoading ? (
-          <>
-            <Loader2 className="w-4 h-4 animate-spin" />
-            <span>{t(stageKey)}</span>
-          </>
-        ) : (
-          <>
-            <Wand2 className="w-4 h-4 transition-transform duration-200 group-hover/button:rotate-[20deg]" data-icon="inline-start" />
-            {t('generate_book_button')}
-          </>
-        )}
-      </Button>
-
-      {!capabilities.canGenerateImages && (
-        <div className="flex items-center gap-3 p-3 bg-muted/50 border border-border rounded-lg">
-          <AlertCircle className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-          <span className="text-sm text-muted-foreground font-medium">{t('engine_no_image_support')}</span>
-        </div>
-      )}
-
-      {isLoading && (
-        <Progress value={totalPages > 0 ? (generatedPages / totalPages) * 100 : 0} className="h-1" />
-      )}
+      <GeneratorFormActions
+        t={t}
+        isLoading={isLoading}
+        apiKeyValid={apiKeyValid}
+        canGenerateImages={capabilities.canGenerateImages}
+        stageKey={stageKey}
+        generatedPages={generatedPages}
+        totalPages={totalPages}
+      />
     </form>
   );
 };
